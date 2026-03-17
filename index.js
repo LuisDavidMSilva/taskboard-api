@@ -4,9 +4,8 @@ const express = require('express');
 const app = express();
 app.use(express.json());
 const port = 5174;
-const tasks = [
-    { id: 1, titulo: "Estudar React", descricao: "Ver documentação oficial", status: "por-fazer" },
-];
+const cors = require('cors');
+app.use(cors());
 
 app.get('/tasks', async (req, res) => {
     const tasks = await prisma.task.findMany();
